@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>企业级聊天室</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 首页 -->
+    <div id="home-page" class="page active">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="home-container">
+              <div class="logo-section text-center mb-5">
+                <div class="logo-icon">
+                  <i class="bi bi-chat-dots-fill"></i>
+                </div>
+                <h1 class="app-title mt-3">企业聊天室</h1>
+                <p class="app-subtitle text-muted">安全、高效、便捷的即时通信解决方案</p>
+              </div>
+
+              <div class="card home-card">
+                <div class="card-body p-4">
+                  <ul class="nav nav-pills nav-fill mb-4" id="tab-nav">
+                    <li class="nav-item">
+                      <button class="nav-link active" id="create-room-tab" data-bs-toggle="pill" data-bs-target="#create-room">
+                        <i class="bi bi-plus-circle me-2"></i>创建聊天室
+                      </button>
+                    </li>
+                    <li class="nav-item">
+                      <button class="nav-link" id="join-room-tab" data-bs-toggle="pill" data-bs-target="#join-room">
+                        <i class="bi bi-door-open me-2"></i>加入聊天室
+                      </button>
+                    </li>
+                    <li class="nav-item">
+                      <button class="nav-link" id="anonymous-tab" data-bs-toggle="pill" data-bs-target="#anonymous">
+                        <i class="bi bi-incognito me-2"></i>匿名消息
+                      </button>
+                    </li>
+                  </ul>
+
+                  <div class="tab-content">
+                    <div class="tab-pane fade show active" id="create-room">
+                      <form id="create-room-form">
+                        <div class="mb-4">
+                          <label class="form-label fw-semibold">聊天室名称</label>
+                          <input type="text" class="form-control form-control-lg" id="room-name" placeholder="请输入聊天室名称" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                          <i class="bi bi-plus-lg me-2"></i>创建聊天室
+                        </button>
+                      </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="join-room">
+                      <form id="join-room-form">
+                        <div class="mb-4">
+                          <label class="form-label fw-semibold">邀请码</label>
+                          <input type="text" class="form-control form-control-lg" id="join-code" placeholder="请输入6位邀请码" maxlength="6" required>
+                        </div>
+                        <div class="mb-4">
+                          <label class="form-label fw-semibold">您的昵称</label>
+                          <input type="text" class="form-control form-control-lg" id="join-username" placeholder="请输入您的昵称" required>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                          <i class="bi bi-door-open me-2"></i>加入聊天室
+                        </button>
+                      </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="anonymous">
+                      <form id="anonymous-form">
+                        <div class="mb-4">
+                          <label class="form-label fw-semibold">匿名消息内容</label>
+                          <textarea class="form-control" id="anonymous-content" rows="5" placeholder="输入您想分享的消息，任何人阅读后即焚毁..." required></textarea>
+                          <div class="form-text text-muted">
+                            <i class="bi bi-info-circle me-1"></i>
+                            阅后即焚：消息被阅读一次后将永久删除，无法恢复
+                          </div>
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-lg w-100">
+                          <i class="bi bi-fire me-2"></i>生成阅后即焚链接
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="features-section mt-5">
+                <div class="row text-center">
+                  <div class="col-4 feature-item">
+                    <div class="feature-icon text-primary">
+                      <i class="bi bi-shield-check"></i>
+                    </div>
+                    <p class="mt-2 mb-0 small">安全加密</p>
+                  </div>
+                  <div class="col-4 feature-item">
+                    <div class="feature-icon text-success">
+                      <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <p class="mt-2 mb-0 small">实时通信</p>
+                  </div>
+                  <div class="col-4 feature-item">
+                    <div class="feature-icon text-warning">
+                      <i class="bi bi-eye-slash"></i>
+                    </div>
+                    <p class="mt-2 mb-0 small">隐私保护</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 聊天室创建成功页面 -->
+    <div id="room-created-page" class="page">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-lg-5 col-md-7 col-sm-9">
+            <div class="success-container text-center">
+              <div class="success-icon mb-4">
+                <i class="bi bi-check-circle-fill"></i>
+              </div>
+              <h2 class="mb-3">聊天室创建成功</h2>
+              <p class="text-muted mb-4">分享邀请码或链接给您的朋友</p>
+
+              <div class="card mb-4">
+                <div class="card-body">
+                  <h5 class="card-title mb-3" id="created-room-name"></h5>
+                  <div class="invite-code-display mb-3">
+                    <span class="label text-muted">邀请码</span>
+                    <div class="code-value" id="created-room-code"></div>
+                  </div>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-primary" id="copy-code-btn">
+                      <i class="bi bi-clipboard me-2"></i>复制邀请码
+                    </button>
+                    <button class="btn btn-outline-primary" id="copy-link-btn">
+                      <i class="bi bi-link-45deg me-2"></i>复制链接
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-success btn-lg w-100 mb-3" id="enter-room-btn">
+                <i class="bi bi-chat-dots me-2"></i>进入聊天室
+              </button>
+              <button class="btn btn-outline-secondary w-100" id="back-to-home-btn">
+                <i class="bi bi-arrow-left me-2"></i>返回首页
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 匿名消息创建成功页面 -->
+    <div id="anonymous-created-page" class="page">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-lg-5 col-md-7 col-sm-9">
+            <div class="success-container text-center">
+              <div class="success-icon mb-4 text-warning">
+                <i class="bi bi-fire"></i>
+              </div>
+              <h2 class="mb-3">阅后即焚消息已生成</h2>
+              <p class="text-muted mb-4">分享此链接，任何人阅读后消息将永久删除</p>
+
+              <div class="card mb-4">
+                <div class="card-body">
+                  <div class="invite-code-display mb-3">
+                    <span class="label text-muted">消息链接码</span>
+                    <div class="code-value" id="anonymous-code"></div>
+                  </div>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-warning" id="copy-anonymous-link-btn">
+                      <i class="bi bi-clipboard me-2"></i>复制消息链接
+                    </button>
+                  </div>
+                  <div class="alert alert-warning mt-3 mb-0" role="alert">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <small>此消息只能被阅读一次，阅读后将永久删除</small>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-outline-secondary w-100" id="anonymous-back-btn">
+                <i class="bi bi-arrow-left me-2"></i>返回首页
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 匿名消息阅读页面 -->
+    <div id="anonymous-read-page" class="page">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="anonymous-read-container">
+              <div class="text-center mb-4">
+                <div class="anonymous-icon text-warning">
+                  <i class="bi bi-incognito"></i>
+                </div>
+                <h3 class="mt-3">阅后即焚消息</h3>
+                <p class="text-muted">此消息将在阅读后永久删除</p>
+              </div>
+
+              <div class="card anonymous-message-card">
+                <div class="card-body">
+                  <div id="anonymous-message-content" class="message-content"></div>
+                </div>
+              </div>
+
+              <div class="text-center mt-4">
+                <button class="btn btn-warning" id="reveal-message-btn">
+                  <i class="bi bi-eye me-2"></i>查看消息
+                </button>
+              </div>
+
+              <div class="text-center mt-3">
+                <button class="btn btn-outline-secondary" id="anonymous-read-back-btn">
+                  <i class="bi bi-arrow-left me-2"></i>返回首页
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 聊天室页面 -->
+    <div id="chat-page" class="page">
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="container-fluid">
+            <div class="row align-items-center">
+              <div class="col-auto">
+                <button class="btn btn-link text-white p-0" id="leave-room-btn">
+                  <i class="bi bi-arrow-left fs-4"></i>
+                </button>
+              </div>
+              <div class="col">
+                <h5 class="mb-0" id="current-room-name"></h5>
+                <small class="text-white-50" id="room-member-count">0 人在线</small>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-link text-white p-0" id="share-room-btn">
+                  <i class="bi bi-share fs-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div id="messages-container"></div>
+          <div id="typing-indicator" class="typing-indicator">
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="typing-text">有人正在输入...</span>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="container-fluid">
+            <div class="row align-items-end">
+              <div class="col-auto">
+                <div class="dropdown">
+                  <button class="btn btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <label class="dropdown-item cursor-pointer">
+                        <i class="bi bi-image me-2"></i>
+                        <input type="file" id="image-input" accept="image/*" hidden>
+                        发送图片
+                      </label>
+                    </li>
+                    <li>
+                      <label class="dropdown-item cursor-pointer">
+                        <i class="bi bi-file-earmark me-2"></i>
+                        <input type="file" id="file-input" hidden>
+                        发送文件
+                      </label>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col">
+                <div class="input-group">
+                  <button class="btn btn-outline-secondary" type="button" id="emoji-btn">
+                    <i class="bi bi-emoji-smile"></i>
+                  </button>
+                  <input type="text" class="form-control" id="message-input" placeholder="输入消息...">
+                </div>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-primary" type="button" id="send-btn">
+                  <i class="bi bi-send"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="emoji-picker" id="emoji-picker">
+          <div class="emoji-grid">
+            <span class="emoji-item">😀</span>
+            <span class="emoji-item">😂</span>
+            <span class="emoji-item">😍</span>
+            <span class="emoji-item">😎</span>
+            <span class="emoji-item">🤔</span>
+            <span class="emoji-item">😢</span>
+            <span class="emoji-item">😡</span>
+            <span class="emoji-item">👍</span>
+            <span class="emoji-item">👎</span>
+            <span class="emoji-item">❤️</span>
+            <span class="emoji-item">🎉</span>
+            <span class="emoji-item">🔥</span>
+            <span class="emoji-item">✨</span>
+            <span class="emoji-item">💯</span>
+            <span class="emoji-item">🙏</span>
+            <span class="emoji-item">👏</span>
+            <span class="emoji-item">😊</span>
+            <span class="emoji-item">🤣</span>
+            <span class="emoji-item">😘</span>
+            <span class="emoji-item">🤗</span>
+            <span class="emoji-item">😱</span>
+            <span class="emoji-item">😴</span>
+            <span class="emoji-item">🤝</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div class="modal fade" id="image-preview-modal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+          <div class="modal-body text-center p-0">
+            <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
+            <img id="preview-image" class="img-fluid rounded" src="" alt="预览图片">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分享模态框 -->
+    <div class="modal fade" id="share-modal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">分享聊天室</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label text-muted">邀请码</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="share-code" readonly>
+                <button class="btn btn-outline-secondary" type="button" id="copy-share-code-btn">
+                  <i class="bi bi-clipboard"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted">分享链接</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="share-link" readonly>
+                <button class="btn btn-outline-secondary" type="button" id="copy-share-link-btn">
+                  <i class="bi bi-clipboard"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="toast" class="toast" role="alert">
+        <div class="toast-body" id="toast-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
