@@ -1,0 +1,73 @@
+{
+  "chatrooms": [
+    {
+      "id": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "name": "dsda",
+      "creatorId": null,
+      "shortCode": "qrQqJX",
+      "createdAt": 1776496962379,
+      "expiresAt": null,
+      "isActive": true,
+      "memberCount": 4
+    }
+  ],
+  "messages": [
+    {
+      "id": "903a5816-6594-451e-a3d2-fc01258c2abb",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "E9bmjiTvuCxkmSNrAAAB",
+      "username": "sss",
+      "type": "text",
+      "content": "😴",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497003112
+    },
+    {
+      "id": "db4f6550-ab6f-4fe5-93c0-e091a4e45f78",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "E9bmjiTvuCxkmSNrAAAB",
+      "username": "sss",
+      "type": "text",
+      "content": "✨💯😡",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497011363
+    },
+    {
+      "id": "5330785c-0483-4f6b-8ee6-327cad74b4ca",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "fSROERAX_MphxaIfAAAD",
+      "username": "ddd",
+      "type": "text",
+      "content": "dsada",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497013754
+    },
+    {
+      "id": "9d8f4bad-d7e3-4be5-a4df-8689eb2ff810",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "fSROERAX_MphxaIfAAAD",
+      "username": "ddd",
+      "type": "text",
+      "content": "sdada",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497016660
+    },
+    {
+      "id": "c8c726ac-c341-4c7c-aa0c-0dc2de6af997",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "fSROERAX_MphxaIfAAAD",
+      "username": "ddd",
+      "type": "image",
+      "content": "4月18日-封面.jpg",
+      "fileUrl": "/uploads/bb413ba7-46d1-4fcd-87bc-f555290c21c1.jpg",
+      "fileName": "4月18日-封面.jpg",
+      "createdAt": 1776497021455
+    }
+  ],
+  "anonymousMessages": [],
+  "users": []
+}
