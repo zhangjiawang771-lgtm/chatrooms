@@ -1,0 +1,148 @@
+{
+  "chatrooms": [
+    {
+      "id": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "name": "dsda",
+      "creatorId": null,
+      "shortCode": "qrQqJX",
+      "createdAt": 1776496962379,
+      "expiresAt": null,
+      "isActive": true,
+      "memberCount": 6
+    },
+    {
+      "id": "61c3d875-7347-463a-9505-5b6c57c4ca25",
+      "name": "文档",
+      "creatorId": null,
+      "shortCode": "tVxGA6",
+      "createdAt": 1776497420596,
+      "expiresAt": null,
+      "isActive": true,
+      "memberCount": 2
+    },
+    {
+      "id": "39ec9249-be92-482c-a0b4-60a6bd79e9c4",
+      "name": "sdd",
+      "creatorId": null,
+      "shortCode": "v1dOds",
+      "createdAt": 1776497633947,
+      "expiresAt": null,
+      "isActive": true,
+      "memberCount": 1
+    },
+    {
+      "id": "0d992efa-9315-478b-90ed-d2344bd55d99",
+      "name": "ewe",
+      "creatorId": null,
+      "shortCode": "ULDLUq",
+      "createdAt": 1776498590786,
+      "expiresAt": 1776498770786,
+      "isActive": true,
+      "memberCount": 5,
+      "isActivated": true
+    }
+  ],
+  "messages": [
+    {
+      "id": "903a5816-6594-451e-a3d2-fc01258c2abb",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "E9bmjiTvuCxkmSNrAAAB",
+      "username": "sss",
+      "type": "text",
+      "content": "😴",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497003112
+    },
+    {
+      "id": "db4f6550-ab6f-4fe5-93c0-e091a4e45f78",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "E9bmjiTvuCxkmSNrAAAB",
+      "username": "sss",
+      "type": "text",
+      "content": "✨💯😡",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497011363
+    },
+    {
+      "id": "5330785c-0483-4f6b-8ee6-327cad74b4ca",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "fSROERAX_MphxaIfAAAD",
+      "username": "ddd",
+      "type": "text",
+      "content": "dsada",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497013754
+    },
+    {
+      "id": "9d8f4bad-d7e3-4be5-a4df-8689eb2ff810",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "fSROERAX_MphxaIfAAAD",
+      "username": "ddd",
+      "type": "text",
+      "content": "sdada",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497016660
+    },
+    {
+      "id": "c8c726ac-c341-4c7c-aa0c-0dc2de6af997",
+      "chatroomId": "8d7565b9-2b16-4bd9-a477-52a91f2beeff",
+      "userId": "fSROERAX_MphxaIfAAAD",
+      "username": "ddd",
+      "type": "image",
+      "content": "4月18日-封面.jpg",
+      "fileUrl": "/uploads/bb413ba7-46d1-4fcd-87bc-f555290c21c1.jpg",
+      "fileName": "4月18日-封面.jpg",
+      "createdAt": 1776497021455
+    },
+    {
+      "id": "276c4b04-d990-423d-8d02-69332581d868",
+      "chatroomId": "61c3d875-7347-463a-9505-5b6c57c4ca25",
+      "userId": "bQIieKmBOwbJaXgIAAAH",
+      "username": "ddd",
+      "type": "text",
+      "content": "dsad",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497435229
+    },
+    {
+      "id": "df87502d-d858-4af1-959c-aff970f9d6e7",
+      "chatroomId": "61c3d875-7347-463a-9505-5b6c57c4ca25",
+      "userId": "tLtOBlbfWkvIdIehAAAF",
+      "username": "eddd",
+      "type": "text",
+      "content": "ddd",
+      "fileUrl": null,
+      "fileName": null,
+      "createdAt": 1776497440479
+    },
+    {
+      "id": "ee6eaacf-ffa0-44ee-b18e-e3bf1aea01f4",
+      "chatroomId": "61c3d875-7347-463a-9505-5b6c57c4ca25",
+      "userId": "bQIieKmBOwbJaXgIAAAH",
+      "username": "ddd",
+      "type": "file",
+      "content": "宝塔.txt",
+      "fileUrl": "/uploads/6c17b1bb-5a19-45f5-a96f-eb45f67124d1.txt",
+      "fileName": "宝塔.txt",
+      "createdAt": 1776497447714
+    },
+    {
+      "id": "cf199025-d0ad-476e-8474-7d0053ef16c3",
+      "chatroomId": "61c3d875-7347-463a-9505-5b6c57c4ca25",
+      "userId": "bQIieKmBOwbJaXgIAAAH",
+      "username": "ddd",
+      "type": "image",
+      "content": "002.png",
+      "fileUrl": "/uploads/0a5926f5-ee23-40d3-b242-f717e3b09266.png",
+      "fileName": "002.png",
+      "createdAt": 1776497459615
+    }
+  ],
+  "anonymousMessages": [],
+  "users": []
+}
