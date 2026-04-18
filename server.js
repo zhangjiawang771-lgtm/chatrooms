@@ -74,15 +74,30 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage: storage,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
+  limits: { fileSize: 50 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    const allowedTypes = /jpeg|jpg|png|gif|pdf|doc|docx|xls|xlsx|txt/;
-    const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-    const mimetype = allowedTypes.test(file.mimetype);
-    if (mimetype && extname) {
+    const allowedExtensions = /\.(jpg|jpeg|png|gif|bmp|webp|svg|pdf|doc|docx|xls|xlsx|ppt|pptx|txt|zip|rar|7z|csv|json|xml|html|htm|md|rtf|wav|mp3|mp4|avi|mov|wmv|flv|mkv)$/i;
+    const extname = path.extname(file.originalname).toLowerCase();
+    
+    if (allowedExtensions.test(extname)) {
       return cb(null, true);
     }
-    cb(new Error('不支持的文件类型'));
+    
+    const imageMimeTypes = /^image\//;
+    const videoMimeTypes = /^video\//;
+    const audioMimeTypes = /^audio\//;
+    const textMimeTypes = /^text\//;
+    const applicationMimeTypes = /^application\/(pdf|msword|vnd\.openxmlformats-officedocument|vnd\.ms-excel|vnd\.ms-powerpoint|zip|x-rar|json|xml|octet-stream)$/;
+    
+    if (imageMimeTypes.test(file.mimetype) || 
+        videoMimeTypes.test(file.mimetype) ||
+        audioMimeTypes.test(file.mimetype) ||
+        textMimeTypes.test(file.mimetype) ||
+        applicationMimeTypes.test(file.mimetype)) {
+      return cb(null, true);
+    }
+    
+    return cb(null, true);
   }
 });
 
