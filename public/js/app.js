@@ -7,8 +7,36 @@ const App = {
 
   init() {
     this.bindEvents();
+    this.checkSavedSession();
     this.checkUrlParams();
     this.setupEmojiPicker();
+  },
+
+  checkSavedSession() {
+    const savedRoom = localStorage.getItem('chatroom_room');
+    const savedUser = localStorage.getItem('chatroom_user');
+    
+    if (savedRoom && savedUser) {
+      try {
+        this.currentRoom = JSON.parse(savedRoom);
+        this.currentUser = savedUser;
+        this.enterChatRoom();
+      } catch (e) {
+        this.clearSession();
+      }
+    }
+  },
+
+  saveSession() {
+    if (this.currentRoom && this.currentUser) {
+      localStorage.setItem('chatroom_room', JSON.stringify(this.currentRoom));
+      localStorage.setItem('chatroom_user', this.currentUser);
+    }
+  },
+
+  clearSession() {
+    localStorage.removeItem('chatroom_room');
+    localStorage.removeItem('chatroom_user');
   },
 
   bindEvents() {
@@ -270,6 +298,7 @@ const App = {
   },
 
   enterChatRoom() {
+    this.saveSession();
     this.showPage('chat-page');
     document.getElementById('current-room-name').textContent = this.currentRoom.name;
     this.loadMessages();
@@ -491,8 +520,24 @@ const App = {
     modal.show();
   },
 
-  showShareModal() {
+  async showShareModal() {
     if (!this.currentRoom) return;
+    
+    try {
+      const response = await fetch(`/api/chatrooms/${this.currentRoom.id}/refresh`, {
+        method: 'POST'
+      });
+      const data = await response.json();
+      
+      if (data.success) {
+        this.currentRoom.shortCode = data.chatroom.shortCode;
+        this.currentRoom.expiresAt = data.chatroom.expiresAt;
+        this.saveSession();
+        this.showToast('邀请码已刷新，有效期3分钟', 'success');
+      }
+    } catch (error) {
+      console.error('刷新邀请码失败:', error);
+    }
     
     document.getElementById('share-code').value = this.currentRoom.shortCode;
     document.getElementById('share-link').value = `${window.location.origin}/room/${this.currentRoom.shortCode}`;
@@ -542,6 +587,8 @@ const App = {
     this.currentUser = null;
     this.socket = null;
     this.createdRoom = null;
+
+    this.clearSession();
 
     document.getElementById('messages-container').innerHTML = '';
     document.getElementById('room-name').value = '';

@@ -16,6 +16,7 @@ import {
   getChatroomByShortCode,
   getChatroomById,
   activateChatroom,
+  refreshInviteCode,
   incrementMemberCount,
   decrementMemberCount,
   createMessage,
@@ -177,6 +178,30 @@ app.get('/api/chatrooms/:id/messages', async (req, res) => {
   } catch (error) {
     console.error('获取消息失败:', error);
     res.status(500).json({ error: '获取消息失败' });
+  }
+});
+
+app.post('/api/chatrooms/:id/refresh', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const room = await refreshInviteCode(id);
+    
+    if (!room) {
+      return res.status(404).json({ error: '聊天室不存在' });
+    }
+
+    res.json({
+      success: true,
+      chatroom: {
+        id: room.id,
+        name: room.name,
+        shortCode: room.shortCode,
+        expiresAt: room.expiresAt
+      }
+    });
+  } catch (error) {
+    console.error('刷新邀请码失败:', error);
+    res.status(500).json({ error: '刷新邀请码失败' });
   }
 });
 

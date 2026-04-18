@@ -71,8 +71,20 @@ async function activateChatroom(id) {
   const db = await getDB();
   const room = db.data.chatrooms.find(r => r.id === id);
   if (room) {
-    room.expiresAt = null; // 激活后不再过期
+    room.isActivated = true;
     room.memberCount += 1;
+    await db.write();
+  }
+  return room;
+}
+
+async function refreshInviteCode(id) {
+  const db = await getDB();
+  const room = db.data.chatrooms.find(r => r.id === id);
+  if (room) {
+    const now = Date.now();
+    room.expiresAt = now + 3 * 60 * 1000;
+    room.createdAt = now;
     await db.write();
   }
   return room;
@@ -209,6 +221,7 @@ export {
   getChatroomByShortCode,
   getChatroomById,
   activateChatroom,
+  refreshInviteCode,
   incrementMemberCount,
   decrementMemberCount,
   createMessage,

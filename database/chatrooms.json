@@ -19,6 +19,27 @@
       "expiresAt": null,
       "isActive": true,
       "memberCount": 2
+    },
+    {
+      "id": "39ec9249-be92-482c-a0b4-60a6bd79e9c4",
+      "name": "sdd",
+      "creatorId": null,
+      "shortCode": "v1dOds",
+      "createdAt": 1776497633947,
+      "expiresAt": null,
+      "isActive": true,
+      "memberCount": 1
+    },
+    {
+      "id": "0d992efa-9315-478b-90ed-d2344bd55d99",
+      "name": "ewe",
+      "creatorId": null,
+      "shortCode": "ULDLUq",
+      "createdAt": 1776498590786,
+      "expiresAt": 1776498770786,
+      "isActive": true,
+      "memberCount": 3,
+      "isActivated": true
     }
   ],
   "messages": [
